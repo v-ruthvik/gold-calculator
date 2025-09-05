@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Ornament Price Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 450px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .calculator-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #d4a017;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #b38712;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f5f5f5;
+        }
+        #result p {
+            margin: 5px 0;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Gold Ornament Calculator</h1>
+        <label for="price">Gold Price per Gram (₹):</label>
+        <input type="number" id="price" placeholder="e.g. 5000" step="0.01" min="0">
+
+        <label for="weight">Ornament Weight (grams):</label>
+        <input type="number" id="weight" placeholder="e.g. 10" step="0.01" min="0">
+
+        <button onclick="calculate()">Calculate Total Cost</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculate() {
+            const price = parseFloat(document.getElementById('price').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const resultDiv = document.getElementById('result');
+
+            // Input validation
+            if (isNaN(price) || isNaN(weight) || price <= 0 || weight <= 0) {
+                resultDiv.innerHTML = '<p class="error">Please enter valid positive numbers for gold price and weight.</p>';
+                return;
+            }
+
+            // Calculations
+            const pureGoldWeight = weight * 0.93; // Subtract 7% copper
+            const finalGoldWeight = pureGoldWeight * 1.10; // Add 10% tharugu
+            const goldCost = finalGoldWeight * price; // Gold cost
+            const kdmCharge = 150 * finalGoldWeight; // KDM charge at 150 per gram
+            const totalCost = goldCost + kdmCharge; // Total cost
+
+            // Display results
+            resultDiv.innerHTML = `
+                <p><strong>Pure Gold Weight (after 7% copper deduction):</strong> ${pureGoldWeight.toFixed(2)} grams</p>
+                <p><strong>Final Billable Gold Weight (after 10% tharugu):</strong> ${finalGoldWeight.toFixed(2)} grams</p>
+                <p><strong>Gold Cost:</strong> ₹${goldCost.toFixed(2)}</p>
+                <p><strong>KDM Charge (₹150/gram):</strong> ₹${kdmCharge.toFixed(2)}</p>
+                <p><strong>Total Cost:</strong> ₹${totalCost.toFixed(2)}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
